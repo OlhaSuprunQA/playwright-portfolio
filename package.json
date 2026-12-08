@@ -1,0 +1,22 @@
+{
+  "name": "playwright-portfolio",
+  "version": "1.0.0",
+  "description": "UI and network-mocking tests with Playwright and TypeScript on public practice websites",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:saucedemo": "playwright test tests/saucedemo",
+    "test:pst": "playwright test tests/practice-software-testing",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["playwright", "typescript", "test-automation", "qa", "page-object-model"],
+  "author": "Olha Suprun",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "typescript": "^5.9.0"
+  }
+}
