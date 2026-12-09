@@ -141,10 +141,11 @@ test.describe('Waits, timeouts and assertions on Swag Labs', () => {
         await expect(page.locator('.shopping_cart_badge')).toHaveText('1', { timeout: 3000 });
 
         await page.locator('.shopping_cart_link').click();
-        await page.waitForURL(/cart/);
+        await page.waitForURL('**/cart.html');
 
-        const cartName = await page.locator('.inventory_item_name').innerText();
-        const cartPrice = await page.locator('.inventory_item_price').innerText();
+        const cartItem = page.locator('.cart_item');
+        const cartName = await cartItem.locator('.inventory_item_name').innerText();
+        const cartPrice = await cartItem.locator('.inventory_item_price').innerText();
 
         expect(cartName).toBe(inventoryName);
         expect(cartPrice).toBe(inventoryPrice);
