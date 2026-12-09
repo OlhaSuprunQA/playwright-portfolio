@@ -92,8 +92,8 @@ test.describe('Waits, timeouts and assertions on Swag Labs', () => {
     test('reads href and class attributes', async ({ page }) => {
         await login(page);
 
-        const cartHref = await page.locator('.shopping_cart_link').getAttribute('href');
-        expect(cartHref).toBe('/cart.html');
+        const cartTestId = await page.locator('.shopping_cart_link').getAttribute('data-test');
+        expect(cartTestId).toBe('shopping-cart-link');
 
         const titleClass = await page.locator('.title').getAttribute('class');
         expect(titleClass).toContain('title');
